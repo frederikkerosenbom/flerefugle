@@ -99,6 +99,10 @@ select {
   --font-family-serif: serif;
   --font-family-mono: monospace;
 
+  --font-family-hostGrotesk: "Host Grotesk", sans-serif;
+  --font-family-smashing: "smashing", sans-serif;
+  --font-family-schoolbell: "Schoolbell", cursive;
+
   /* Containers */
   --container-full: 100%;
   --container-wide: 1512px;
@@ -859,17 +863,11 @@ body {
 p {
   margin-bottom: var(--space-md);
 }
-h1,
-h2,
-h3,
-.text-xl,
-.text-lg,
-.text-md {
-  font-weight: var(--font-weight-bold);
+h1 {
+  font-family: var(--font-family-smashing);
   margin-bottom: var(--space-md);
-  font-family: var(--font-family-serif);
-  line-height: 1.5;
 }
+
 .text-sm {
   font-size: var(--font-size-sm);
 }
