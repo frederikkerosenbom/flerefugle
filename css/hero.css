@@ -167,7 +167,7 @@
 
   transform: translateX(-50%);
 
-  color: white;
+  color: var(--color-bright);
   font-family: var(--font-family-smashing);
   font-size: 1.2rem;
 
@@ -262,7 +262,7 @@
 
   .hero-line {
     font-size: clamp(6rem, 11vw, 11rem);
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   /* ==========================
@@ -372,7 +372,7 @@
     font-family: var(--font-family-smashing);
     font-size: clamp(2rem, 3vw, 3.5rem);
 
-    color: white;
+    color: var(--color-bright);
     text-align: center;
     line-height: 1.2;
 

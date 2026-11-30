@@ -1,0 +1,738 @@
+/* ==========================
+   NAVBAR - FLERE FUGLE
+   Indlæs efter system.css og style.css
+========================== */
+
+/* Fast navbar øverst på siden */
+/* .navbarfixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+} */
+
+/* Overskriver den generelle .container-padding */
+/* .navbarfixed > .container {
+  padding: 1rem;
+}
+
+.navbarfixed a {
+  color: var(--color-bright);
+} */
+
+/* Logo og menuikon */
+/* .logo,
+.navicon {
+  position: relative;
+  z-index: 1001;
+} */
+
+/* Mobilmenu */
+/* .mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 96px var(--space-xl);
+  background-color: var(--color-primary);
+  z-index: 1000;
+}
+
+.mobile-menu a {
+  padding: var(--space-sm) 0;
+} */
+
+/* Book bord i navbar: genbruger .hero-btn-masken fra style.css */
+/* .navbarfixed .nav-btn {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: 150px;
+  height: 58px;
+  flex-shrink: 0;
+  --btn-bg: var(--color-primary-light);
+  --btn-hover-bg: var(--color-primary-dark);
+}
+
+.navbarfixed .nav-btn .hero-btn-text {
+  font-size: 1.15rem;
+  color: var(--color-dark);
+}
+
+.navbarfixed .nav-btn:hover .hero-btn-text,
+.navbarfixed .nav-btn:focus-visible .hero-btn-text {
+  color: #fff;
+}
+
+@media (max-width: 959px) {
+  .navbarfixed .nav-btn {
+    width: 125px;
+    height: 48px;
+  }
+
+  .navbarfixed .nav-btn .hero-btn-text {
+    font-size: 1rem;
+  }
+} */
+
+/* ==========================
+   NAVBAR - FLERE FUGLE
+========================== */
+
+.navbarfixed {
+  --navbar-height: 82px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  z-index: 100;
+
+  background: var(--color-primary);
+  color: var(--color-bright);
+
+  font-family: var(--font-family-hostGrotesk);
+}
+
+/* ==========================
+   NAVBAR INDHOLD
+========================== */
+
+.navbar-inner {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: var(--navbar-height);
+
+  padding: 0 20px;
+}
+
+/* ==========================
+   LOGO
+========================== */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  color: var(--color-bright);
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  width: 65px;
+  height: auto;
+}
+
+.navbar-logo span {
+  font-family: var(--font-family-smashing);
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  white-space: nowrap;
+}
+
+.navbar-logo:hover {
+  color: var(--color-bright);
+}
+
+/* ==========================
+   BURGERKNAP - MOBIL
+========================== */
+
+.burger-toggle {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: 52px;
+  height: 48px;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  cursor: pointer;
+  z-index: 102;
+}
+
+/* Ingen mørk hover-baggrund */
+.burger-toggle:hover,
+.burger-toggle:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* SVG-stregerne */
+.burger-toggle .burger-line {
+  display: block;
+
+  width: 34px;
+  height: 3px;
+
+  object-fit: fill;
+
+  flex-shrink: 0;
+
+  transform-origin: center;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease;
+}
+
+/* ==========================
+   ÅBEN MENU - KRYDS
+========================== */
+
+/* Øverste SVG drejer */
+.navbarfixed.menu-open .burger-line:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+/* Midterste SVG forsvinder */
+.navbarfixed.menu-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+/* Nederste SVG drejer */
+.navbarfixed.menu-open .burger-line:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+/* Fokus ved tastaturnavigation */
+.burger-toggle:focus-visible {
+  outline: 2px solid var(--color-bright);
+  outline-offset: 4px;
+  background: transparent;
+}
+
+/* Skjul burgerknappen på desktop */
+@media (min-width: 960px) {
+  .burger-toggle {
+    display: none;
+  }
+}
+
+/* Reduceret bevægelse */
+@media (prefers-reduced-motion: reduce) {
+  .burger-line {
+    transition: none;
+  }
+}
+
+/* ==========================
+   MOBILMENU
+========================== */
+
+.mobile-navigation {
+  position: fixed;
+
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background: var(--color-primary);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+
+  z-index: 101;
+}
+
+.navbarfixed.menu-open .mobile-navigation {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-navigation-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+
+  min-height: 100%;
+  padding: 35px 25px 55px;
+
+  font-family: var(--font-family-hostGrotesk);
+  color: var(--color-bright);
+}
+
+/* Hovedpunkter */
+
+.mobile-accordion-trigger,
+.mobile-main-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding: 12px 0;
+  border: 0;
+
+  background: transparent;
+  color: var(--color-bright);
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mobile-arrow {
+  font-size: 1.7rem;
+  font-weight: 300;
+}
+
+.mobile-accordion.is-open .mobile-arrow {
+  transform: rotate(45deg);
+}
+
+/* Undermenupunkter */
+
+.mobile-submenu {
+  display: none;
+  flex-direction: column;
+
+  gap: 12px;
+  padding: 12px 0 25px 18px;
+}
+
+.mobile-accordion.is-open .mobile-submenu {
+  display: flex;
+}
+
+.mobile-submenu h3 {
+  margin: 20px 0 2px;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  color: var(--color-bright);
+}
+
+.mobile-submenu a {
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.35;
+
+  color: var(--color-bright);
+  text-decoration: none;
+}
+
+/* Mobilens Book bord-knap */
+
+.navbarfixed .mobile-book {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+
+  width: 170px;
+  height: 66px;
+
+  margin-top: 25px;
+
+  /* Venstrejusteret i mobilmenuen */
+  align-self: flex-start;
+}
+
+.navbarfixed .mobile-book .hero-btn-text {
+  color: var(--color-dark);
+  font-size: 1.25rem;
+}
+
+.navbarfixed .mobile-book:hover .hero-btn-text,
+.navbarfixed .mobile-book:focus-visible .hero-btn-text {
+  color: var(--color-bright);
+}
+
+/* Skjul desktopnavigation på mobil */
+
+.desktop-nav,
+.desktop-book {
+  display: none;
+}
+
+/* ==========================
+   DESKTOP - FRA 960PX
+========================== */
+
+@media (min-width: 960px) {
+  .navbarfixed {
+    --navbar-height: 90px;
+  }
+
+  .navbar-inner {
+    padding: 0 3%;
+  }
+
+  .navbar-logo img {
+    width: 70px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(35px, 5vw, 90px);
+  }
+
+  .burger-toggle,
+  .mobile-navigation {
+    display: none;
+  }
+
+  /* ==========================
+     LINKS I TOPNAVIGATION
+  ========================== */
+
+  .nav-group {
+    position: static;
+  }
+
+  .nav-trigger,
+  .nav-simple-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 18px 0;
+
+    border: 0;
+    background: transparent;
+
+    font-family: var(--font-family-hostGrotesk);
+    font-size: clamp(1rem, 1.2vw, 1.3rem);
+    font-weight: 400;
+
+    color: var(--color-bright);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+  }
+
+  .nav-trigger:hover,
+  .nav-simple-link:hover {
+    color: var(--color-bright);
+  }
+
+  /* ==========================
+     HOVER-IKON I NAVBAR
+  ========================== */
+
+  .nav-trigger::after,
+  .nav-simple-link::after {
+    content: "";
+
+    display: block;
+
+    width: 28px;
+    height: 18px;
+
+    background-image: url("../img/navbarHoverIcon.svg");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-trigger:hover::after,
+  .nav-trigger:focus-visible::after,
+  .nav-group.is-open .nav-trigger::after,
+  .nav-simple-link:hover::after,
+  .nav-simple-link:focus-visible::after {
+    opacity: 1;
+  }
+
+  /* ==========================
+     MEGA MENU - DROPDOWN
+  ========================== */
+
+  .mega-menu {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    background: var(--color-primary);
+    color: var(--color-bright);
+
+    padding: 28px 5% 55px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    pointer-events: none;
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease;
+
+    z-index: 99;
+  }
+
+  /* Åben dropdown */
+
+  .nav-group.is-open .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+
+    pointer-events: auto;
+  }
+
+  /* ==========================
+     4 KOLONNER
+  ========================== */
+
+  .mega-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: clamp(20px, 4vw, 65px);
+
+    max-width: 1350px;
+    margin: 0 auto;
+  }
+
+  .mega-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+  }
+
+  .mega-column h3 {
+    margin: 0 0 3px;
+
+    font-family: var(--font-family-hostGrotesk);
+    font-size: clamp(1.1rem, 1.4vw, 1.45rem);
+    font-weight: 700;
+
+    color: var(--color-bright);
+  }
+
+  .mega-column a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--color-bright);
+
+    font-family: var(--font-family-hostGrotesk);
+    font-size: clamp(1rem, 1.25vw, 1.35rem);
+    font-weight: 400;
+    line-height: 1.35;
+
+    text-decoration: none;
+  }
+
+  /* ==========================
+     HOVER PÅ UNDERMENU
+  ========================== */
+
+  .mega-column a::before {
+    content: "";
+
+    display: block;
+    flex: 0 0 25px;
+
+    width: 25px;
+    height: 16px;
+
+    background-image: url("../img/navbarHoverIcon.svg");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    opacity: 0;
+    margin-left: -35px;
+
+    transition:
+      opacity 0.2s ease,
+      margin-left 0.2s ease;
+  }
+
+  .mega-column a:hover::before,
+  .mega-column a:focus-visible::before {
+    opacity: 1;
+    margin-left: 0;
+  }
+
+  /* Overskrifter får ikke hoverikon */
+
+  .mega-column h3::before {
+    display: none;
+  }
+
+  /* ==========================
+     BOOK BORD I NAVBAR
+  ========================== */
+
+  .navbarfixed .desktop-book {
+    display: flex;
+
+    position: relative;
+
+    bottom: auto;
+    left: auto;
+
+    transform: none;
+
+    width: 150px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    --btn-bg: var(--color-primary-light);
+    --btn-hover-bg: var(--color-primary-dark);
+  }
+
+  .navbarfixed .desktop-book .hero-btn-text {
+    font-size: 1.15rem;
+    color: var(--color-dark);
+  }
+
+  .navbarfixed .desktop-book:hover .hero-btn-text,
+  .navbarfixed .desktop-book:focus-visible .hero-btn-text {
+    color: var(--color-bright);
+  }
+}
+
+/* ==========================
+   REDUCERET BEVÆGELSE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-navigation,
+  .mega-menu,
+  .nav-trigger::after,
+  .nav-simple-link::after,
+  .mega-column a::before {
+    transition: none;
+  }
+}
+
+html.mobile-nav-open {
+  overflow: hidden;
+}
+
+/* Hovedmenupunkter skal ikke have baggrund ved hover */
+.navbarfixed .nav-trigger,
+.navbarfixed .nav-trigger:hover,
+.navbarfixed .nav-trigger:focus-visible,
+.navbarfixed .nav-group.is-open .nav-trigger {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-bright);
+}
+
+/* ==========================
+   MOBILMENU - MENUPUNKTER
+========================== */
+
+@media (max-width: 959px) {
+  /* Fjern alle knapbaggrunde */
+  .navbarfixed .mobile-accordion-trigger,
+  .navbarfixed .mobile-accordion-trigger:hover,
+  .navbarfixed .mobile-accordion-trigger:active,
+  .navbarfixed .mobile-accordion-trigger:focus-visible,
+  .navbarfixed .mobile-accordion.is-open .mobile-accordion-trigger {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: var(--color-bright);
+  }
+
+  /* Placering af menutekst og ikon */
+  .mobile-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+  }
+
+  /* Dit ikon fra Figma */
+  .mobile-menu-icon {
+    display: block;
+
+    width: 32px;
+    height: 22px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
+    transition: transform 0.3s ease;
+  }
+
+  /* Lille animation når undermenuen åbnes */
+  .mobile-accordion.is-open .mobile-menu-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Overskrifter i undermenuen */
+  .mobile-submenu h3 {
+    font-family: var(--font-family-hostGrotesk);
+    font-weight: 700;
+  }
+}
