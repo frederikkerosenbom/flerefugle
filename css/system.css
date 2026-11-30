@@ -271,13 +271,13 @@ select {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: var(--space-sm);
-  margin: 0 calc(var(--space-sm) / 2);
+  /* margin: 0 calc(var(--space-sm) / 2); */
   grid-auto-rows: minmax(var(--space-xl), auto);
 }
 @media (min-width: 400px) {
   .grid {
     gap: var(--space-md);
-    margin: 0 calc(var(--space-md) / 2);
+    /* margin: 0 calc(var(--space-md) / 2); */
   }
 }
 
