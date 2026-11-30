@@ -383,6 +383,8 @@
     transition:
       opacity 0.6s ease,
       transform 0.6s ease;
+
+    letter-spacing: 5%;
   }
 
   /* Overskrift kommer frem med video */

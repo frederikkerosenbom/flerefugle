@@ -239,11 +239,6 @@
 ========================== */
 
 @media (min-width: 960px) {
-  .venues {
-    padding-top: 80px;
-    padding-bottom: 90px;
-  }
-
   .venues-grid {
     row-gap: 30px;
   }
@@ -306,17 +301,6 @@
     height: 65px;
 
     margin-top: auto;
-  }
-}
-
-/* ==========================
-   STORE DESKTOPSKÆRME
-========================== */
-
-@media (min-width: 1400px) {
-  .venues {
-    padding-top: 90px;
-    padding-bottom: 100px;
   }
 }
 
