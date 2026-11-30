@@ -1,0 +1,404 @@
+/* ==========================
+   VORES FUGLE - MOBILE FIRST
+========================== */
+
+.locations {
+  padding-top: 65px;
+  padding-bottom: 65px;
+
+  background: var(--color-bright);
+
+  color: var(--color-dark);
+
+  overflow: hidden;
+}
+
+/* ==========================
+   OVERSKRIFT
+========================== */
+
+.locations-heading {
+  margin-bottom: 28px;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: var(--color-dark);
+}
+
+/* ==========================
+   BYDELE
+========================== */
+
+.locations-tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 20px;
+  min-width: 0;
+}
+
+.locations-tab,
+.locations-tab:hover,
+.locations-tab:active,
+.locations-tab:focus-visible {
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  background: transparent;
+  color: var(--color-dark);
+}
+
+.locations-tab {
+  position: relative;
+
+  width: fit-content;
+  max-width: 100%;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+/* Håndtegnet streg under aktiv bydel */
+
+/* ==========================
+   AKTIV BYDEL - SVG UNDERSTREGNING
+========================== */
+
+.locations-tab::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 100%;
+  height: 8px;
+
+  /* Din understregning fra Figma */
+  background-image: url("../img/lineLokation.svg");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+
+  /* Skjult som standard */
+  opacity: 0;
+
+  transition: opacity 0.25s ease;
+}
+
+/* Vis stregen under den valgte bydel */
+.locations-tab.is-active::after {
+  opacity: 1;
+}
+
+/* Alternativ CSS-streg, hvis SVG'en er for lys:
+   background-image: none;
+   border-bottom: 2px solid var(--color-dark);
+*/
+
+.locations-tab.is-active::after {
+  opacity: 1;
+}
+
+.locations-tab.is-active {
+  font-weight: 700;
+}
+
+.locations-tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 6px;
+}
+
+/* ==========================
+   SCROLL-OMRÅDE
+========================== */
+
+.locations-content {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.locations-track {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 18px;
+
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+
+  -webkit-overflow-scrolling: touch;
+
+  padding-bottom: 15px;
+
+  scrollbar-width: none;
+}
+
+.locations-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================
+   LOKATIONSKORT
+========================== */
+
+.location-card {
+  flex: 0 0 min(78vw, 340px);
+
+  min-width: 0;
+
+  scroll-snap-align: start;
+
+  color: var(--color-dark);
+}
+
+/* ==========================
+   BILLEDE MED SVG-RAMME
+========================== */
+
+.location-card-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1.36;
+
+  isolation: isolate;
+}
+
+/* Selve cafébilledet */
+.location-card-image > img:first-child {
+  position: absolute;
+
+  inset: 5%;
+
+  width: 90%;
+  height: 90%;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+}
+
+/* Din bølgede SVG-ramme */
+.location-frame {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+/* ==========================
+   TEKST UNDER BILLEDET
+========================== */
+
+.location-card-info {
+  padding: 10px 5% 0;
+}
+
+.location-card h3 {
+  margin: 0 0 12px;
+
+  font-family: var(--font-family-smashing);
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  line-height: 1.1;
+
+  color: var(--color-dark);
+}
+
+.location-card p {
+  margin: 0 0 18px;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  color: var(--color-dark);
+}
+
+.location-card address {
+  margin-bottom: 18px;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-style: normal;
+}
+
+/* Læs mere */
+.location-read-more {
+  display: inline-block;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.location-read-more:hover {
+  color: var(--color-primary);
+}
+
+/* ==========================
+   BOOK BORD - SVG KNAP
+========================== */
+
+.location-book {
+  position: relative;
+
+  bottom: auto;
+  left: auto;
+
+  transform: none;
+
+  width: 150px;
+  height: 60px;
+
+  margin-top: 24px;
+
+  --btn-bg: var(--color-primary);
+  --btn-hover-bg: var(--color-primary-dark);
+}
+
+/* Hoverteksten forbliver hvid */
+.location-book .hero-btn-text,
+.location-book:hover .hero-btn-text,
+.location-book:focus-visible .hero-btn-text {
+  color: var(--color-bright);
+}
+
+.location-book .hero-btn-text {
+  font-size: 1.2rem;
+}
+
+/* ==========================
+   SCROLL-PILENE
+========================== */
+
+.locations-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 10px;
+}
+
+.locations-arrow,
+.locations-arrow:hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--color-primary);
+
+  cursor: pointer;
+}
+
+.locations-arrow:hover {
+  background: var(--color-primary);
+  color: var(--color-bright);
+}
+
+.locations-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ==========================
+   DESKTOP - 960PX+
+========================== */
+
+@media (min-width: 960px) {
+  .locations {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .locations-heading {
+    margin-bottom: 40px;
+  }
+
+  .locations-tabs {
+    gap: 25px;
+  }
+
+  .locations-tab {
+    font-size: 1.15rem;
+  }
+
+  .locations-track {
+    gap: 24px;
+  }
+
+  .location-card {
+    flex-basis: clamp(320px, 30vw, 500px);
+  }
+
+  .location-card-info {
+    padding-top: 15px;
+  }
+
+  .location-card h3 {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  .location-card p,
+  .location-card address {
+    font-size: 1rem;
+  }
+
+  .location-book {
+    width: 155px;
+    height: 62px;
+  }
+}
+
+/* ==========================
+   REDUCERET BEVÆGELSE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .locations-track {
+    scroll-behavior: auto;
+  }
+
+  .locations-tab::after {
+    transition: none;
+  }
+}
