@@ -88,3 +88,9 @@
 .promo-card .promo-btn:focus-visible .hero-btn-text {
   color: var(--color-bright);
 }
+
+@media (min-width: 960px) {
+  .promo {
+    padding-block: 100px;
+  }
+}

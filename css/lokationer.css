@@ -4,7 +4,6 @@
 
 .locations {
   padding-top: 65px;
-  padding-bottom: 65px;
 
   background: var(--color-bright);
 
@@ -347,7 +346,6 @@
 @media (min-width: 960px) {
   .locations {
     padding-top: 100px;
-    padding-bottom: 100px;
   }
 
   .locations-heading {

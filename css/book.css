@@ -138,12 +138,18 @@
    TRIN 1 - LOKATIONER
 ========================== */
 
+/* ==========================
+   LOKATIONER - MOBILE FIRST
+========================== */
+
 .booking-page .booking-place-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
+
+  /* MOBIL: Én kolonne */
+  grid-template-columns: minmax(0, 1fr);
 
   gap: 12px;
+  align-content: start;
 
   width: 100%;
   max-height: 340px;
@@ -151,9 +157,24 @@
   overflow-x: hidden;
   overflow-y: auto;
 
-  padding: 0 8px 5px 0;
+  padding-right: 8px;
+  padding-bottom: 5px;
 
   scrollbar-color: var(--color-primary-light) var(--color-primary-dark);
+}
+
+/* ==========================
+   DESKTOP - FRA 960PX
+========================== */
+
+@media (min-width: 960px) {
+  .booking-page .booking-place-list {
+    /* DESKTOP: To kolonner */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+    max-height: 360px;
+  }
 }
 
 /* LOKATIONSKORT */
@@ -1122,5 +1143,45 @@
     flex-shrink: 0;
 
     margin: 0;
+  }
+}
+
+/* ==========================
+   BOOKING KNAPPER - MOBIL
+   INGEN HOVER ANIMATION
+========================== */
+
+@media (max-width: 959px) {
+  /* Fjern animation på selve knapperne */
+  .booking-page .booking-actions .booking-wave-btn {
+    transition: none;
+  }
+
+  /* Deaktiver den voksende cirkel */
+  .booking-page .booking-actions .booking-wave-btn::after {
+    display: none;
+    transition: none;
+  }
+
+  /* Behold den lyseblå SVG-form */
+  .booking-page .booking-actions .booking-wave-btn {
+    --btn-bg: var(--color-primary-light);
+    --btn-hover-bg: var(--color-primary-light);
+  }
+
+  /* Teksten skal ikke skifte farve */
+  .booking-page .booking-actions .booking-wave-btn .hero-btn-text,
+  .booking-page .booking-actions .booking-wave-btn:hover .hero-btn-text,
+  .booking-page .booking-actions .booking-wave-btn:focus-visible .hero-btn-text,
+  .booking-page .booking-actions .booking-wave-btn:active .hero-btn-text {
+    color: var(--color-dark);
+    transition: none;
+  }
+
+  /* Ingen visuel hover-effekt */
+  .booking-page .booking-actions .booking-wave-btn:hover,
+  .booking-page .booking-actions .booking-wave-btn:active {
+    background: transparent;
+    transform: none;
   }
 }

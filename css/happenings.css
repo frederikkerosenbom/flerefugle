@@ -275,7 +275,6 @@
 
 @media (min-width: 960px) {
   .happenings {
-    padding-top: 100px;
     padding-bottom: 100px;
 
     column-gap: 24px;
