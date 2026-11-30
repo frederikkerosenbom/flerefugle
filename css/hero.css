@@ -41,7 +41,6 @@
 .hero-line {
   width: 100%;
 
-  /* Undgå at bogstaverne klippes lodret */
   overflow-x: clip;
   overflow-y: visible;
 
@@ -78,12 +77,10 @@
    MOBIL + DESKTOP
 ========================== */
 
-/* Fyldt tekst mod venstre */
 .hero-line.fill .hero-track {
   animation: marquee-left 40s linear infinite;
 }
 
-/* Outline tekst mod højre */
 .hero-line.outline .hero-track {
   animation: marquee-right 40s linear infinite;
 }
@@ -124,8 +121,6 @@
   border-radius: 50%;
 
   z-index: 2;
-
-  /* Ingen udvidelsesanimation på mobil */
   transition: none;
 }
 
@@ -172,7 +167,7 @@
 
   transform: translateX(-50%);
 
-  color: var(--color-bright);
+  color: white;
   font-family: var(--font-family-smashing);
   font-size: 1.2rem;
 
@@ -214,42 +209,7 @@
 }
 
 /* ==========================
-   BOOK BORD CTA
-========================== */
-
-.hero-btn {
-  position: absolute;
-  bottom: 6%;
-  left: 50%;
-
-  transform: translateX(-50%);
-  z-index: 5;
-
-  display: inline-block;
-
-  padding: 1rem 2rem;
-
-  background: var(--color-primary);
-  color: white;
-
-  font-family: var(--font-family-schoolbell);
-  font-size: 1.4rem;
-
-  text-decoration: none;
-  white-space: nowrap;
-
-  border-radius: 35% 45% 30% 40%;
-
-  transition: background 0.2s ease;
-}
-
-.hero-btn:hover {
-  background: var(--color-primary-dark);
-  color: white;
-}
-
-/* ==========================
-   NAVBAR - ALTID SYNLIG
+   NAVBAR - ALTID FIXED
 ========================== */
 
 .navbarfixed {
@@ -258,8 +218,6 @@
   left: 0;
 
   width: 100%;
-
-  /* Foran hele heroen */
   z-index: 100;
 }
 
@@ -286,7 +244,7 @@
     height: 100svh;
     min-height: 0;
 
-    /* Heroen bliver bag navbaren */
+    /* Bag navbaren normalt */
     z-index: auto;
   }
 
@@ -312,7 +270,9 @@
   ========================== */
 
   .hero-circle {
-    top: 45%;
+    /* Navbarhøjde + minimumsafstand + halv cirkel */
+    top: calc(80px + 30px + min(19vw, 260px));
+
     left: 50%;
 
     width: min(38vw, 520px);
@@ -334,7 +294,6 @@
     width: 160vmax;
     height: 160vmax;
 
-    /* Cirklen forbliver rund */
     border-radius: 50%;
   }
 
@@ -386,8 +345,7 @@
     opacity: 1;
   }
 
-  /* Videoen vises, når cirklen
-     dækker hele heroen */
+  /* Når videoen vises */
   .hero.has-video .hero-video-wrapper {
     opacity: 1;
     visibility: visible;
@@ -414,7 +372,7 @@
     font-family: var(--font-family-smashing);
     font-size: clamp(2rem, 3vw, 3.5rem);
 
-    color: var(--color-bright);
+    color: white;
     text-align: center;
     line-height: 1.2;
 
@@ -427,13 +385,13 @@
       transform 0.6s ease;
   }
 
-  /* Overskrift vises samtidig med video */
+  /* Overskrift kommer frem med video */
   .hero.has-video .hero-heading {
     opacity: 1;
     transform: translate(-50%, 0);
   }
 
-  /* Fallback hvis videoen fejler */
+  /* Fallback hvis video fejler */
   .hero.video-failed .hero-heading {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -459,13 +417,15 @@
     animation: none !important;
   }
 
-  /* Slå overgange fra */
+  /* Slå animationer fra */
   .hero-circle,
   .hero-image,
   .hero-video-wrapper,
   .hero-bird,
   .hero-logo,
-  .hero-heading {
+  .hero-heading,
+  .hero-btn::after,
+  .hero-btn-text {
     transition: none !important;
   }
 }

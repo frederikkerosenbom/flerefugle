@@ -1,0 +1,173 @@
+/* ==========================
+   NAVBAR - BOOK BORD KNAP
+========================== */
+
+.navbarfixed .nav-btn {
+  /* Overskriv hero-knappens placering */
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+
+  /* Mindre end hero-knappen */
+  width: 150px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  /* Omvendte farver */
+  --btn-bg: var(--color-primary-light);
+  --btn-hover-bg: var(--color-primary-dark);
+}
+
+/* Mindre tekst i navbar-knappen */
+.navbarfixed .nav-btn .hero-btn-text {
+  font-size: 1.15rem;
+  color: var(--color-dark);
+}
+
+/* Hvid tekst ved hover */
+.navbarfixed .nav-btn:hover .hero-btn-text,
+.navbarfixed .nav-btn:focus-visible .hero-btn-text {
+  color: white;
+}
+
+/* Ekstra lille knap på mobil */
+@media (max-width: 959px) {
+  .navbarfixed .nav-btn {
+    width: 125px;
+    height: 48px;
+  }
+
+  .navbarfixed .nav-btn .hero-btn-text {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================
+   BOOK BORD - SVG KNAP
+========================== */
+
+.hero-btn {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+
+  transform: translateX(-50%);
+  z-index: 5;
+
+  /* Knappens størrelse */
+  width: 220px;
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  /* Farver */
+  --btn-bg: var(--color-primary);
+  --btn-hover-bg: var(--color-primary-light);
+
+  isolation: isolate;
+}
+
+/* ==========================
+   KNAPPENS SVG-FORM
+========================== */
+
+.hero-btn::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background: var(--btn-bg);
+
+  /* Din SVG i img-mappen */
+  -webkit-mask-image: url("../img/Button.svg");
+  mask-image: url("../img/Button.svg");
+
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ==========================
+   HOVER - VOKSENDE CIRKEL
+========================== */
+
+.hero-btn::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: var(--btn-hover-bg);
+
+  /* Samme SVG-form */
+  -webkit-mask-image: url("../img/Button.svg");
+  mask-image: url("../img/Button.svg");
+
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  /* Starter som en lille cirkel */
+  clip-path: circle(0% at 50% 50%);
+
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Cirklen vokser og fylder SVG-formen */
+.hero-btn:hover::after,
+.hero-btn:focus-visible::after {
+  clip-path: circle(75% at 50% 50%);
+}
+
+/* ==========================
+   KNAPPENS TEKST
+========================== */
+
+.hero-btn-text {
+  position: relative;
+  z-index: 1;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: 1.6rem;
+
+  color: white;
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+}
+
+/* Teksten skifter farve */
+.hero-btn:hover .hero-btn-text,
+.hero-btn:focus-visible .hero-btn-text {
+  color: var(--color-dark);
+}
+
+/* Tastaturnavigation */
+.hero-btn:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 4px;
+}
