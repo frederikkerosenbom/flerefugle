@@ -238,9 +238,8 @@ select {
 /* ========== 3: Layout containers & Breakpoints ========== */
 
 .container {
-  width: var(--container-fluid);
-  max-width: var(--container-wide);
-  margin: 0 auto;
+  width: var(--container-full);
+  max-width: var(--container-full);
 }
 
 .container-narrow {
@@ -260,6 +259,11 @@ select {
   padding: var(--space-xxl) var(--space-md);
 }
 
+@media (min-width: 760px) {
+  .container {
+    padding: var(--space-xxl) var(--space-xxxl);
+  }
+}
 /* ========== 4: Layout/Grid ========== */
 
 /* Grundlæggende grid (mobile-first) */
@@ -857,11 +861,14 @@ select {
 
 body {
   font-size: var(--font-size-base);
-  font-family: var(--font-family-sans);
+  font-family: var(--font-family-hostGrotesk);
+
   line-height: 1.5;
 }
 p {
   margin-bottom: var(--space-md);
+  font-size: var(--font-size-base);
+  font-weight: 100;
 }
 h1 {
   font-family: var(--font-family-smashing);
@@ -1457,12 +1464,12 @@ img {
 
 /* Cards */
 .card {
-  background-color: white;
+  background-color: var(--color-primary-light);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: var(--space-md);
   margin-bottom: var(--space-md);
-  border: 1px solid #f3f4f6;
+
   transition:
     box-shadow 0.2s ease,
     transform 0.2s ease;
@@ -1484,7 +1491,7 @@ img {
 }
 
 .card-text {
-  color: var(--color-secondary-dark);
+  color: var(--color-dark);
 }
 
 /* ========== 11: Animationer ========== */
