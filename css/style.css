@@ -1,0 +1,471 @@
+/* ==========================
+   HERO - MOBILE FIRST
+========================== */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  background: var(--color-bright);
+}
+
+.hero-sticky {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ==========================
+   BAGGRUNDSTEKST
+========================== */
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  /* Placering på mobil */
+  padding-top: 145px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-line {
+  width: 100%;
+
+  /* Undgå at bogstaverne klippes lodret */
+  overflow-x: clip;
+  overflow-y: visible;
+
+  font-family: var(--font-family-smashing);
+  font-size: clamp(5rem, 19vw, 11rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+/* Gentaget tekst */
+.hero-track {
+  display: flex;
+  width: max-content;
+}
+
+.hero-track span {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Fyldt tekst */
+.hero-line.fill {
+  color: var(--color-dark);
+}
+
+/* Outline tekst */
+.hero-line.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-dark);
+}
+
+/* ==========================
+   AUTOMATISK TEKSTANIMATION
+   MOBIL + DESKTOP
+========================== */
+
+/* Fyldt tekst mod venstre */
+.hero-line.fill .hero-track {
+  animation: marquee-left 40s linear infinite;
+}
+
+/* Outline tekst mod højre */
+.hero-line.outline .hero-track {
+  animation: marquee-right 40s linear infinite;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ==========================
+   CIRKEL OG BILLEDE - MOBIL
+========================== */
+
+.hero-circle {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+
+  width: min(78vw, 350px);
+  height: min(78vw, 350px);
+
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+
+  z-index: 2;
+
+  /* Ingen udvidelsesanimation på mobil */
+  transition: none;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* ==========================
+   FUGL OG LOGO
+========================== */
+
+.hero-bird {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 75%;
+  max-width: none;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-logo {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: var(--color-bright);
+  font-family: var(--font-family-smashing);
+  font-size: 1.2rem;
+
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* ==========================
+   VIDEO - SKJULT PÅ MOBIL
+========================== */
+
+.hero-video-wrapper {
+  display: none;
+}
+
+/* ==========================
+   OVERSKRIFT - MOBIL
+========================== */
+
+.hero-heading {
+  display: block;
+  position: absolute;
+
+  bottom: 17%;
+  left: 50%;
+  width: 90%;
+
+  transform: translateX(-50%);
+
+  z-index: 4;
+  opacity: 1;
+
+  font-family: var(--font-family-smashing);
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  line-height: 1.2;
+
+  color: var(--color-dark);
+  text-align: center;
+}
+
+/* ==========================
+   BOOK BORD CTA
+========================== */
+
+.hero-btn {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+
+  transform: translateX(-50%);
+  z-index: 5;
+
+  display: inline-block;
+
+  padding: 1rem 2rem;
+
+  background: var(--color-primary);
+  color: white;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: 1.4rem;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  border-radius: 35% 45% 30% 40%;
+
+  transition: background 0.2s ease;
+}
+
+.hero-btn:hover {
+  background: var(--color-primary-dark);
+  color: white;
+}
+
+/* ==========================
+   NAVBAR - ALTID SYNLIG
+========================== */
+
+.navbarfixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  /* Foran hele heroen */
+  z-index: 100;
+}
+
+.navbarfixed > .container {
+  padding: 1rem;
+}
+
+/* ==========================
+   DESKTOP - FRA 960PX
+========================== */
+
+@media (min-width: 960px) {
+  /* ==========================
+     SCROLL-LÅS UNDER INTRO
+  ========================== */
+
+  html.hero-intro-lock,
+  html.hero-intro-lock body {
+    overflow: hidden;
+  }
+
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 0;
+
+    /* Heroen bliver bag navbaren */
+    z-index: auto;
+  }
+
+  /* ==========================
+     BAGGRUNDSTEKST - DESKTOP
+  ========================== */
+
+  .hero-background {
+    justify-content: flex-start;
+
+    /* Starter under navbaren */
+    padding-top: 80px;
+    box-sizing: border-box;
+  }
+
+  .hero-line {
+    font-size: clamp(6rem, 11vw, 11rem);
+    line-height: 1.1;
+  }
+
+  /* ==========================
+     CIRKEL - START
+  ========================== */
+
+  .hero-circle {
+    top: 45%;
+    left: 50%;
+
+    width: min(38vw, 520px);
+    height: min(38vw, 520px);
+
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+
+    transition:
+      width 0.9s cubic-bezier(0.76, 0, 0.24, 1),
+      height 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  /* ==========================
+     CIRKEL - EFTER FØRSTE SCROLL
+  ========================== */
+
+  .hero.is-expanded .hero-circle {
+    width: 160vmax;
+    height: 160vmax;
+
+    /* Cirklen forbliver rund */
+    border-radius: 50%;
+  }
+
+  /* ==========================
+     FUGL OG LOGO FORSVINDER
+  ========================== */
+
+  .hero-bird,
+  .hero-logo {
+    transition: opacity 0.45s ease;
+  }
+
+  .hero.is-expanded .hero-bird,
+  .hero.is-expanded .hero-logo {
+    opacity: 0;
+  }
+
+  /* ==========================
+     VIDEO OVER CIRKLEN
+  ========================== */
+
+  .hero-video-wrapper {
+    display: block;
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 3;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .hero-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 1;
+  }
+
+  /* Videoen vises, når cirklen
+     dækker hele heroen */
+  .hero.has-video .hero-video-wrapper {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ==========================
+     OVERSKRIFT PÅ VIDEO
+  ========================== */
+
+  .hero-heading {
+    display: block;
+    position: absolute;
+
+    top: 16%;
+    bottom: auto;
+    left: 50%;
+
+    width: 90%;
+    transform: translate(-50%, 15px);
+
+    z-index: 4;
+    opacity: 0;
+
+    font-family: var(--font-family-smashing);
+    font-size: clamp(2rem, 3vw, 3.5rem);
+
+    color: var(--color-bright);
+    text-align: center;
+    line-height: 1.2;
+
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+
+    pointer-events: none;
+
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  /* Overskrift vises samtidig med video */
+  .hero.has-video .hero-heading {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Fallback hvis videoen fejler */
+  .hero.video-failed .hero-heading {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ==========================
+     BOOK BORD - DESKTOP
+  ========================== */
+
+  .hero-btn {
+    bottom: 7%;
+    z-index: 5;
+  }
+}
+
+/* ==========================
+   REDUCERET BEVÆGELSE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Stop automatisk tekstanimation */
+  .hero-track {
+    animation: none !important;
+  }
+
+  /* Slå overgange fra */
+  .hero-circle,
+  .hero-image,
+  .hero-video-wrapper,
+  .hero-bird,
+  .hero-logo,
+  .hero-heading {
+    transition: none !important;
+  }
+}

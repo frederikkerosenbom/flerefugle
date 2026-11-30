@@ -56,14 +56,92 @@
 
     <!-- Main -->
     <main>
-        <section class="header container">
-            <video controls width="320" height="240" autoplay muted loop
-                src="img/hero/gemini_generated_video_d683d3b3.mov">Your browser does not support HTML video.
-            </video>
-            <h1>Din lokale café, vinbar og mødested</h1>
-            <button><a href="book.html">book bord</a></button>
+        <!-- HERO -->
+        <section class="hero" id="top">
+
+            <div class="hero-sticky">
+
+                <!-- Automatisk rullende tekst -->
+                <div class="hero-background" aria-hidden="true">
+
+                    <div class="hero-line fill">
+                        <div class="hero-track">
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-line outline">
+                        <div class="hero-track">
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-line fill">
+                        <div class="hero-track">
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-line outline">
+                        <div class="hero-track">
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-line fill">
+                        <div class="hero-track">
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                            <span>CAFÉ BAR MØDESTED&nbsp; CAFÉ BAR MØDESTED&nbsp;</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Cirkel / fuldskærmsmedie -->
+                <!-- Cirklen med billedet -->
+                <div class="hero-circle">
+
+                    <div class="hero-media">
+                        <img class="hero-image" src="img/lokationer/nordvest/flere fugle NV img 1.webp"
+                            alt="Flere Fugles café i Nordvest">
+                    </div>
+
+                    <img class="hero-bird" src="img/hero/fuglhero.svg" alt="">
+
+                    <span class="hero-logo">FLERE FUGLE</span>
+
+                </div>
+
+                <!-- Videoen ligger separat oven på cirklen -->
+                <div class="hero-video-wrapper">
+
+                    <video class="hero-video" muted playsinline loop preload="auto">
+                        <source src="img/hero/gemini_generated_video_d683d3b3.mov" type="video/mp4">
+                    </video>
+
+                </div>
+
+
+                <!-- Først synlig når videoen afspilles -->
+                <h1 class="hero-heading">
+                    Din lokale café, bar og mødested
+                </h1>
+
+                <!-- Altid samme placering -->
+                <a href="book.html" class="hero-btn">
+                    Book bord
+                </a>
+
+            </div>
 
         </section>
+        <!-- HERO SLUT -->
+
+
 
         <section>
             <h1>Vores fugle</h1>
@@ -96,7 +174,8 @@
     </footer>
 
     <!-- Inkluderer scripts-->
-    <script src="js.js"></script>
+    <script src="js/burgermenu.js"></script>
+    <script src="js/hero.js"></script>
 </body>
 
 </html>
