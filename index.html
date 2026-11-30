@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/button.css">
     <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/card.css">
 
 </head>
 
@@ -310,20 +312,134 @@
 
         </section>
 
-        <section>
-            <h1>Gavekort</h1>
-            <h1>Become a bird</h1>
+        <section class="container grid">
+
+            <!-- GAVEKORT -->
+            <div class="card promo-card col-12 col-md-6">
+
+                <h1>Gavekort</h1>
+
+                <p>
+                    Vi tilbyder to forskellige typer gavekort, begge perfekte
+                    til jul, fødselsdage, bryllupper, firmagaver eller bare
+                    som en lille forkælelse til en, der fortjener det.
+                </p>
+
+                <a href="#" class="hero-btn promo-btn">
+                    <span class="hero-btn-text">køb</span>
+                </a>
+
+            </div>
+
+            <!-- BECOME A BIRD -->
+            <div class="card promo-card col-12 col-md-6">
+
+                <h1>Become a bird</h1>
+
+                <p>
+                    Bliv en del af flokken! Download vores app, og få overblik over kommende events, workshops og alt
+                    det, der sker hos
+                    Flere Fugle.
+                </p>
+
+                <p>Find os på app store og google play</p>
+
+                <a href="#" class="hero-btn promo-btn">
+                    <span class="hero-btn-text">download</span>
+                </a>
+
+            </div>
 
         </section>
+
     </main>
     <!-- Main slut -->
 
-    <!-- Footer -->
-    <footer class="container-full bg-secondary text-bright">
-        <div class="container text-center p-md">
-            <p>Lavet med ❤️ af Frederikke</p>
+    <!-- ==========================
+     FOOTER
+========================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- LINKS -->
+            <div class="footer-links">
+
+                <div class="footer-column">
+                    <a href="#">Lokationer</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Gavekort</a>
+                    <a href="#">Nyhedsbrev</a>
+                    <a href="#">Jobs</a>
+                    <a href="#">Kontakt</a>
+                    <a href="#">Om os</a>
+                </div>
+
+                <div class="footer-column footer-info">
+                    <span>© Flere fugle 2026</span>
+                    <a href="#">Smiley rapport</a>
+                    <a href="#">Cookie settings</a>
+                    <a href="#">Terms and conditions</a>
+                    <a href="#">Data policy</a>
+
+                    <!-- SOCIALE MEDIER -->
+                    <div class="footer-socials">
+
+                        <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="img/instaIcon.svg" alt="">
+                        </a>
+
+                        <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="img/facebookIcon.svg" alt="">
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NYHEDSBREV - DESKTOP -->
+            <div class="footer-newsletter">
+
+                <h2>Become a bird</h2>
+
+                <p>Gå ikke glip af nyheder</p>
+
+                <form class="footer-form">
+
+                    <label for="footer-email">
+                        Skriv emailadresse
+                    </label>
+
+                    <input type="email" id="footer-email" name="email" placeholder="Din emailadresse"
+                        autocomplete="email" required>
+
+                    <button type="submit" class="hero-btn footer-submit">
+                        <span class="hero-btn-text">
+                            tilmeld
+                        </span>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- LOGO -->
+            <a href="#top" class="footer-logo">
+                <img src="img/logo.svg" alt="">
+                <span>FLERE FUGLE</span>
+            </a>
+
         </div>
+
     </footer>
+
+    <!-- FOOTER SLUT -->
+
 
     <!-- Inkluderer scripts-->
     <script src="js/burgermenu.js"></script>

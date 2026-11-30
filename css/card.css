@@ -1,0 +1,90 @@
+/* ==========================
+   GAVEKORT & BECOME A BIRD
+========================== */
+
+.promo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-height: 350px;
+  padding: clamp(24px, 4vw, 40px);
+
+  background: var(--color-primary-light);
+  border: none;
+  border-radius: 20px;
+  box-shadow: none;
+
+  color: var(--color-dark);
+}
+
+/* Overskrift */
+.promo-card h1 {
+  font-family: var(--font-family-smashing);
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+
+  color: var(--color-dark);
+  margin-bottom: 15px;
+}
+
+/* Beskrivelse */
+.promo-card p {
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 1rem;
+  line-height: 1.5;
+
+  color: var(--color-dark);
+  margin-bottom: 30px;
+}
+
+/* SVG-knap nederst til venstre */
+.promo-card .promo-btn {
+  position: relative;
+
+  bottom: auto;
+  left: auto;
+  transform: none;
+
+  margin-top: auto;
+
+  width: 190px;
+  height: 75px;
+
+  flex-shrink: 0;
+}
+
+/* Knappens tekst */
+.promo-card .promo-btn .hero-btn-text {
+  font-size: 1.5rem;
+}
+
+/* Ingen løft ved hover */
+.promo-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==========================
+   DESKTOP
+========================== */
+
+@media (min-width: 960px) {
+  .promo-card {
+    min-height: 380px;
+  }
+}
+/* ==========================
+   PROMO KNAPPER - HOVER
+========================== */
+
+.promo-card .promo-btn {
+  --btn-bg: var(--color-primary);
+  --btn-hover-bg: var(--color-primary-dark);
+}
+
+/* Teksten forbliver hvid ved hover */
+.promo-card .promo-btn:hover .hero-btn-text,
+.promo-card .promo-btn:focus-visible .hero-btn-text {
+  color: var(--color-bright);
+}

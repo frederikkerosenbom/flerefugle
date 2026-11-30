@@ -1,0 +1,559 @@
+/* ==========================
+   FOOTER - MOBILE FIRST
+========================== */
+
+.footer {
+  width: 100%;
+
+  background: var(--color-primary);
+  color: var(--color-bright);
+
+  font-family: var(--font-family-hostGrotesk);
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1512px;
+
+  margin: 0 auto;
+  padding: 45px 25px 25px;
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+  min-width: 0;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 15px;
+  min-width: 0;
+}
+
+.footer-column a,
+.footer-column span {
+  color: var(--color-bright);
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.4;
+
+  text-decoration: none;
+}
+
+/* ==========================
+   FOOTER LINKS - HOVER ICON
+   IKON TIL VENSTRE
+========================== */
+
+.footer-column > a {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--color-bright);
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+/* Fugleikon fra Figma */
+.footer-column > a::before {
+  content: "";
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  width: 25px;
+  height: 18px;
+
+  background-image: url("../img/navbarHoverIcon.svg");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  /* Skjult som standard */
+  opacity: 0;
+  transform: translateX(6px);
+
+  /* Optager ikke ekstra plads før hover */
+  margin-left: -33px;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    margin-left 0.25s ease;
+}
+
+/* Ikonet kommer frem ved hover */
+.footer-column > a:hover::before,
+.footer-column > a:focus-visible::before {
+  opacity: 1;
+  transform: translateX(0);
+  margin-left: 0;
+}
+
+/* Ingen underline eller farveskift */
+.footer-column > a:hover,
+.footer-column > a:focus-visible {
+  color: var(--color-bright);
+  text-decoration: none;
+}
+
+/* Ingen ikon på højre side */
+.footer-column > a::after {
+  content: none;
+}
+
+/* ==========================
+   SOCIALE MEDIER
+========================== */
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+  margin-top: 15px;
+}
+
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-socials img {
+  width: 38px;
+  height: 38px;
+
+  object-fit: contain;
+
+  transition: transform 0.2s ease;
+}
+
+.footer-socials a:hover img {
+  transform: scale(1.1);
+}
+
+/* ==========================
+   NYHEDSBREV
+   SKJULT PÅ MOBIL
+========================== */
+
+.footer-newsletter {
+  display: none;
+}
+
+/* ==========================
+   FOOTER LOGO - MOBIL
+========================== */
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 55px auto 0;
+
+  color: var(--color-bright);
+  text-decoration: none;
+}
+
+.footer-logo img {
+  width: 50px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.footer-logo span {
+  font-family: var(--font-family-smashing);
+  font-size: 1.4rem;
+
+  color: var(--color-bright);
+  white-space: nowrap;
+}
+
+.footer-logo:hover {
+  color: var(--color-bright);
+  text-decoration: none;
+}
+
+/* ==========================
+   DESKTOP - FRA 960PX
+========================== */
+
+@media (min-width: 960px) {
+  /* ==========================
+     RESPONSIVE VARIABLER
+  ========================== */
+
+  .footer-container {
+    /*
+      Størrelsen på fugleikonet.
+      Tilpasser sig skærmbredden.
+    */
+    --footer-icon-width: clamp(65px, 7vw, 110px);
+
+    /* Mellemrum mellem ikon og tekst */
+    --footer-logo-gap: 12px;
+
+    /*
+      Hvor langt der er fra logoets
+      venstre kant til bogstavet F.
+    */
+    --footer-logo-offset: calc(var(--footer-icon-width) + var(--footer-logo-gap));
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "links newsletter"
+      "links logo";
+
+    column-gap: clamp(20px, 3vw, 60px);
+    row-gap: 25px;
+
+    padding: 45px 5% 30px;
+  }
+
+  /* ==========================
+     LINKS - DESKTOP
+  ========================== */
+
+  .footer-links {
+    grid-area: links;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(15px, 2vw, 35px);
+
+    min-width: 0;
+  }
+
+  .footer-column {
+    gap: 13px;
+  }
+
+  .footer-column a,
+  .footer-column span {
+    font-size: clamp(0.9rem, 1vw, 1rem);
+  }
+
+  /* ==========================
+     SOCIALE MEDIER - DESKTOP
+  ========================== */
+
+  .footer-socials {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 20px;
+    margin-top: 12px;
+  }
+
+  .footer-socials img {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* ==========================
+     NYHEDSBREV - DESKTOP
+  ========================== */
+
+  .footer-newsletter {
+    grid-area: newsletter;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    /*
+      Starter ud for F'et
+      i FLERE FUGLE
+    */
+    padding-left: var(--footer-logo-offset);
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    justify-self: stretch;
+
+    min-width: 0;
+  }
+
+  .footer-newsletter h2 {
+    margin: 0;
+
+    font-family: var(--font-family-schoolbell);
+    font-size: 1.8rem;
+    font-weight: 400;
+
+    color: var(--color-bright);
+  }
+
+  .footer-newsletter p {
+    margin: 2px 0 18px;
+
+    font-family: var(--font-family-hostGrotesk);
+    font-size: 1rem;
+
+    color: var(--color-bright);
+  }
+
+  /* ==========================
+     FORMULAR
+  ========================== */
+
+  .footer-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    max-width: 450px;
+
+    min-width: 0;
+  }
+
+  .footer-form label {
+    margin-bottom: 5px;
+
+    font-family: var(--font-family-hostGrotesk);
+    font-size: 0.85rem;
+    font-weight: 400;
+
+    color: var(--color-bright);
+  }
+
+  /* ==========================
+     EMAIL INPUT - SVG STREG
+  ========================== */
+
+  .footer-form input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 0 18px;
+
+    /* Fjern almindelige borders */
+    border: none;
+    border-radius: 0;
+
+    outline: none;
+    background-color: transparent;
+
+    /* Din håndtegnede SVG-streg */
+    background-image: url("../img/streg lys.svg");
+
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 12px;
+
+    font-family: var(--font-family-hostGrotesk);
+    font-size: 1rem;
+
+    color: var(--color-bright);
+
+    box-shadow: none;
+  }
+
+  /* Behold SVG-stregen ved fokus */
+  .footer-form input:focus,
+  .footer-form input:valid,
+  .footer-form input:invalid {
+    border: none;
+    box-shadow: none;
+    outline: none;
+
+    background-color: transparent;
+  }
+
+  .footer-form input::placeholder {
+    color: rgba(249, 247, 235, 0.7);
+  }
+
+  /* ==========================
+     FOOTER - TILMELD KNAP
+  ========================== */
+
+  .footer-form .footer-submit {
+    position: relative;
+
+    bottom: auto;
+    left: auto;
+
+    transform: none;
+
+    width: 170px;
+    height: 68px;
+
+    margin-top: 15px;
+
+    /* Fjern standard button styling */
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+
+    /* SVG-knappens farver */
+    --btn-bg: var(--color-primary-light);
+    --btn-hover-bg: var(--color-primary-dark);
+  }
+
+  /* Ingen firkantet baggrund ved hover */
+  .footer-form .footer-submit:hover,
+  .footer-form .footer-submit:active,
+  .footer-form .footer-submit:focus-visible {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Knappens tekst */
+  .footer-form .footer-submit .hero-btn-text {
+    color: var(--color-dark);
+    font-size: 1.5rem;
+  }
+
+  /* Tekst ved hover */
+  .footer-form .footer-submit:hover .hero-btn-text,
+  .footer-form .footer-submit:focus-visible .hero-btn-text {
+    color: var(--color-bright);
+  }
+
+  /* ==========================
+     FOOTER LOGO - DESKTOP
+  ========================== */
+
+  .footer-logo {
+    grid-area: logo;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    justify-self: start;
+
+    gap: var(--footer-logo-gap);
+    margin: 0;
+
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .footer-logo img {
+    width: var(--footer-icon-width);
+    height: auto;
+
+    flex-shrink: 0;
+  }
+
+  .footer-logo span {
+    font-size: clamp(1.7rem, 4.5vw, 4rem);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================
+   TABLET / LILLE DESKTOP
+   960PX - 1199PX
+========================== */
+
+@media (min-width: 960px) and (max-width: 1199px) {
+  .footer-container {
+    column-gap: 25px;
+    row-gap: 30px;
+
+    --footer-icon-width: 80px;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+
+  .footer-column a,
+  .footer-column span {
+    font-size: 0.85rem;
+  }
+
+  .footer-newsletter h2 {
+    font-size: 1.6rem;
+  }
+
+  .footer-newsletter p {
+    font-size: 0.9rem;
+  }
+
+  .footer-logo span {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+  }
+
+  .footer-form .footer-submit {
+    width: 150px;
+    height: 60px;
+  }
+}
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+
+@media (max-width: 360px) {
+  .footer-container {
+    padding-inline: 18px;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+
+  .footer-column a,
+  .footer-column span {
+    font-size: 0.8rem;
+  }
+
+  .footer-logo span {
+    font-size: 1.15rem;
+  }
+}
+
+/* ==========================
+   REDUCERET BEVÆGELSE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-column > a::before,
+  .footer-socials img {
+    transition: none;
+  }
+
+  .footer-column > a::before {
+    transform: none;
+  }
+}
