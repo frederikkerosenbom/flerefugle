@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/card.css">
+    <link rel="stylesheet" href="css/lokationer.css">
 
 </head>
 
@@ -260,7 +261,7 @@
                 <div class="hero-circle">
 
                     <div class="hero-media">
-                        <img class="hero-image" src="img/lokationer/nordvest/flere fugle NV img 1.webp"
+                        <img class="hero-image" src="img/lokationer/nordvest/flerefugle.webp"
                             alt="Flere Fugles café i Nordvest">
                     </div>
 
@@ -297,18 +298,77 @@
 
 
 
-        <section>
-            <h1>Vores fugle</h1>
+        <!-- ==========================
+     VORES FUGLE
+========================== -->
+
+        <section class="container grid locations" id="vores-fugle">
+
+            <!-- OVERSKRIFT -->
+            <h2 class="locations-heading col-12">
+                Vores fugle
+            </h2>
+
+            <!-- BYDELE / FANER -->
+            <div class="locations-tabs col-3 col-md-2" role="tablist" aria-label="Vælg bydel"
+                aria-orientation="vertical">
+
+                <button class="locations-tab is-active" type="button" role="tab" id="tab-nordvest" data-area="nordvest"
+                    aria-selected="true" aria-controls="locations-panel">
+                    Nordvest
+                </button>
+
+                <button class="locations-tab" type="button" role="tab" id="tab-indreby" data-area="indreby"
+                    aria-selected="false" aria-controls="locations-panel" tabindex="-1">
+                    Indre By
+                </button>
+
+                <button class="locations-tab" type="button" role="tab" id="tab-norrebro" data-area="norrebro"
+                    aria-selected="false" aria-controls="locations-panel" tabindex="-1">
+                    Nørrebro
+                </button>
+
+                <button class="locations-tab" type="button" role="tab" id="tab-vanlose" data-area="vanlose"
+                    aria-selected="false" aria-controls="locations-panel" tabindex="-1">
+                    Vanløse
+                </button>
+
+            </div>
+
+            <!-- HORISONTAL SCROLL -->
+            <div class="locations-content col-9 col-md-10" id="locations-panel" role="tabpanel"
+                aria-labelledby="tab-nordvest" tabindex="0">
+
+                <div class="locations-track" id="locations-track">
+                    <!-- Kort indsættes af JavaScript -->
+                </div>
+
+                <!-- PILE TIL DESKTOP OG TASTATUR -->
+                <div class="locations-controls">
+                    <button type="button" class="locations-arrow" id="locations-prev" aria-label="Se tidligere caféer">
+                        ←
+                    </button>
+
+                    <button type="button" class="locations-arrow" id="locations-next" aria-label="Se flere caféer">
+                        →
+                    </button>
+                </div>
+
+            </div>
+
         </section>
 
-        <section>
-            <h1>Kommende events</h1>
+        <!-- VORES FUGLE SLUT -->
 
-            <h1>Kommende workshops</h1>
+
+        <section class="container grid">
+            <h2>Kommende events</h2>
+
+            <h2>Kommende workshops</h2>
         </section>
 
-        <section>
-            <h1>Lej et af fugle lokalerne</h1>
+        <section class="container grid">
+            <h2>Lej et af fugle lokalerne</h2>
 
         </section>
 
@@ -317,7 +377,7 @@
             <!-- GAVEKORT -->
             <div class="card promo-card col-12 col-md-6">
 
-                <h1>Gavekort</h1>
+                <h3>Gavekort</h3>
 
                 <p>
                     Vi tilbyder to forskellige typer gavekort, begge perfekte
@@ -334,7 +394,7 @@
             <!-- BECOME A BIRD -->
             <div class="card promo-card col-12 col-md-6">
 
-                <h1>Become a bird</h1>
+                <h3>Become a bird</h3>
 
                 <p>
                     Bliv en del af flokken! Download vores app, og få overblik over kommende events, workshops og alt
@@ -444,6 +504,7 @@
     <!-- Inkluderer scripts-->
     <script src="js/burgermenu.js"></script>
     <script src="js/hero.js"></script>
+    <script src="js/lokationer.js"></script>
 </body>
 
 </html>
