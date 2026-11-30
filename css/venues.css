@@ -1,0 +1,363 @@
+/* ==========================
+   LEJ ET AF FUGLELOKALERNE
+   MOBILE FIRST
+========================== */
+
+.venues {
+  width: 100%;
+
+  background: var(--color-primary);
+  color: var(--color-bright);
+
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.venues-grid {
+  row-gap: 35px;
+}
+
+/* ==========================
+   OVERSKRIFT
+========================== */
+
+.venues-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.venues-header h2 {
+  margin: 0;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: var(--color-bright);
+}
+
+/* Skjul øverste knap på mobil */
+.venues-header .venues-see-all {
+  display: none;
+}
+
+/* ==========================
+   LOKALEKORT
+========================== */
+
+.venue-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  color: var(--color-bright);
+}
+
+/* ==========================
+   BILLEDE MED LYS SVG-RAMME
+========================== */
+
+.venue-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 0.82;
+
+  isolation: isolate;
+}
+
+/* Lokale-billedet */
+.venue-photo {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+/* Din rammelys.svg */
+.venue-frame {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+/* ==========================
+   INFORMATION
+========================== */
+
+.venue-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 15px 4% 0;
+}
+
+/* Lokalets navn */
+.venue-info h3 {
+  margin: 0 0 12px;
+
+  color: var(--color-bright);
+}
+
+/* Antal gæster */
+.venue-info p {
+  margin: 0 0 14px;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  color: var(--color-bright);
+}
+
+/* Adresse */
+.venue-info address {
+  margin: 0 0 20px;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+
+  color: var(--color-bright);
+}
+
+/* ==========================
+   KONTAKT - BØLGET SVG KNAP
+========================== */
+
+.venue-info .venue-btn {
+  position: relative;
+
+  bottom: auto;
+  left: auto;
+
+  transform: none;
+
+  width: 155px;
+  height: 65px;
+
+  margin-top: 0;
+
+  flex-shrink: 0;
+
+  /* Lys startfarve */
+  --btn-bg: var(--color-primary-light);
+
+  /* Mørkeblå ved hover */
+  --btn-hover-bg: var(--color-primary-dark);
+}
+
+/* Tekst i knappen */
+.venue-info .venue-btn .hero-btn-text {
+  font-size: 1.25rem;
+  color: var(--color-dark);
+}
+
+/* Lys tekst ved hover */
+.venue-info .venue-btn:hover .hero-btn-text,
+.venue-info .venue-btn:focus-visible .hero-btn-text {
+  color: var(--color-bright);
+}
+
+/* ==========================
+   SE ALLE HER - MOBIL
+========================== */
+
+.venues-mobile-bottom {
+  display: block;
+
+  margin-top: 5px;
+}
+
+/*
+  Genbruger .see-all-btn
+  fra happenings.css
+*/
+
+.venues-see-all-mobile {
+  width: 100%;
+  max-width: none;
+
+  min-height: 60px;
+
+  background: var(--color-primary-dark);
+}
+
+/* Cirklen bliver blå ved hover */
+.venues-see-all-mobile::before {
+  background: var(--color-primary);
+}
+
+/* ==========================
+   TABLET / STØRRE MOBIL
+========================== */
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .venues {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .venue-card {
+    max-width: 520px;
+  }
+
+  .venue-image {
+    aspect-ratio: 0.95;
+  }
+
+  .venue-info {
+    padding-top: 20px;
+  }
+}
+
+/* ==========================
+   DESKTOP - FRA 960PX
+========================== */
+
+@media (min-width: 960px) {
+  .venues {
+    padding-top: 80px;
+    padding-bottom: 90px;
+  }
+
+  .venues-grid {
+    row-gap: 30px;
+  }
+
+  /* ==========================
+     OVERSKRIFT + SE ALLE
+  ========================== */
+
+  .venues-header {
+    margin-bottom: 10px;
+  }
+
+  .venues-header h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+  }
+
+  /* Vis knap øverst til højre */
+  .venues-header .venues-see-all {
+    display: flex;
+
+    width: 270px;
+    max-width: 30%;
+    min-height: 70px;
+
+    flex-shrink: 0;
+  }
+
+  /* Skjul nederste knap på desktop */
+  .venues-mobile-bottom {
+    display: none;
+  }
+
+  /* ==========================
+     KORT - 3 KOLONNER
+  ========================== */
+
+  .venue-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .venue-image {
+    aspect-ratio: 0.82;
+  }
+
+  .venue-info {
+    flex: 1;
+
+    padding: 20px 10% 0;
+  }
+
+  .venue-info p,
+  .venue-info address {
+    font-size: clamp(0.85rem, 1vw, 1rem);
+  }
+
+  /* Ens placering af kontaktknapper */
+  .venue-info .venue-btn {
+    width: 155px;
+    height: 65px;
+
+    margin-top: auto;
+  }
+}
+
+/* ==========================
+   STORE DESKTOPSKÆRME
+========================== */
+
+@media (min-width: 1400px) {
+  .venues {
+    padding-top: 90px;
+    padding-bottom: 100px;
+  }
+}
+
+/* ==========================
+   REDUCERET BEVÆGELSE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .venues .see-all-btn::before {
+    transition: none;
+  }
+}
+
+/* ==========================
+   SE ALLE HER - HOVER
+========================== */
+
+/* Normal tilstand */
+.venues .see-all-btn {
+  background: var(--color-primary-dark);
+  color: var(--color-bright);
+}
+
+/* Cirklen vokser med lyseblå farve */
+.venues .see-all-btn::before {
+  background: var(--color-primary-light);
+}
+
+/* Hover-animation */
+.venues .see-all-btn:hover::before,
+.venues .see-all-btn:focus-visible::before {
+  clip-path: circle(100% at 50% 50%);
+}
+
+/* Teksten bliver mørk ved hover */
+.venues .see-all-btn:hover span,
+.venues .see-all-btn:focus-visible span {
+  color: var(--color-dark);
+}
+
+/* Blød overgang på teksten */
+.venues .see-all-btn span {
+  transition: color 0.3s ease;
+}

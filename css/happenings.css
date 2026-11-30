@@ -1,0 +1,351 @@
+/* ==========================
+   EVENTS & WORKSHOPS
+   MOBILE FIRST
+========================== */
+
+.happenings {
+  padding-top: 60px;
+  padding-bottom: 60px;
+
+  /* Luft mellem events og workshops på mobil */
+  row-gap: 40px;
+}
+
+/* ==========================
+   SEKTIONERNES KOLONNER
+========================== */
+
+.happenings-column {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ==========================
+   OVERSKRIFTER
+========================== */
+
+.happenings-column > h2 {
+  margin: 0 0 4px;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: var(--color-dark);
+}
+
+/* ==========================
+   EVENT & WORKSHOP KORT
+========================== */
+
+.happening-card {
+  display: grid;
+
+  /* Tekst til venstre, billede til højre */
+  grid-template-columns: 63% 37%;
+
+  min-height: 195px;
+
+  background: var(--color-primary);
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  color: var(--color-bright);
+}
+
+/* ==========================
+   KORT - VENSTRE SIDE
+========================== */
+
+.happening-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  padding: 12px;
+}
+
+.happening-info h3 {
+  margin: 0 0 5px;
+
+  font-family: var(--font-family-smashing);
+  font-size: clamp(0.9rem, 3.8vw, 1.35rem);
+  line-height: 1.05;
+
+  color: var(--color-bright);
+}
+
+.happening-info p {
+  margin: 0 0 8px;
+
+  font-family: var(--font-family-hostGrotesk);
+  font-size: clamp(0.7rem, 2.7vw, 0.85rem);
+  line-height: 1.35;
+
+  color: var(--color-bright);
+}
+
+/* ==========================
+   KORT - HØJRE SIDE
+========================== */
+
+.happening-image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-height: 195px;
+
+  overflow: hidden;
+}
+
+.happening-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================
+   LÆS MERE - BØLGET SVG KNAP
+========================== */
+
+.happening-info .happening-btn {
+  position: relative;
+
+  bottom: auto;
+  left: auto;
+  transform: none;
+
+  width: 125px;
+  height: 54px;
+
+  margin-top: auto;
+  flex-shrink: 0;
+
+  /* Lyseblå startfarve */
+  --btn-bg: var(--color-primary-light);
+
+  /* Mørkeblå ved hover */
+  --btn-hover-bg: var(--color-primary-dark);
+}
+
+/* Tekst i knappen */
+.happening-info .happening-btn .hero-btn-text {
+  font-size: 1.05rem;
+  color: var(--color-dark);
+}
+
+/* Hvid tekst ved hover */
+.happening-info .happening-btn:hover .hero-btn-text,
+.happening-info .happening-btn:focus-visible .hero-btn-text {
+  color: var(--color-bright);
+}
+
+/* ==========================
+   SE ALLE HER - NY KNAP
+========================== */
+
+.see-all-btn {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 2px;
+  padding: 12px 20px;
+
+  overflow: hidden;
+
+  border: none;
+  border-radius: 14px;
+
+  /* Mørkeblå startfarve */
+  background: var(--color-primary-dark);
+
+  color: var(--color-bright);
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+/* ==========================
+   SE ALLE - HOVER CIRKEL
+========================== */
+
+.see-all-btn::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  /* Blå hoverfarve */
+  background: var(--color-primary);
+
+  /* Starter som en lille cirkel */
+  clip-path: circle(0% at 50% 50%);
+
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Cirklen vokser */
+.see-all-btn:hover::before,
+.see-all-btn:focus-visible::before {
+  clip-path: circle(85% at 50% 50%);
+}
+
+/* ==========================
+   SE ALLE - TEKST
+========================== */
+
+.see-all-btn span {
+  position: relative;
+  z-index: 1;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: 1.25rem;
+
+  color: var(--color-bright);
+  white-space: nowrap;
+}
+
+/* Ingen understregning */
+.see-all-btn:hover,
+.see-all-btn:focus-visible {
+  color: var(--color-bright);
+  text-decoration: none;
+}
+
+/* Tastaturnavigation */
+.see-all-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* ==========================
+   SMÅ MOBILER - UNDER 360PX
+========================== */
+
+@media (max-width: 360px) {
+  .happening-card {
+    grid-template-columns: 60% 40%;
+  }
+
+  .happening-info {
+    padding: 9px;
+  }
+
+  .happening-info h3 {
+    font-size: 0.85rem;
+  }
+
+  .happening-info p {
+    font-size: 0.68rem;
+  }
+
+  .happening-info .happening-btn {
+    width: 105px;
+    height: 46px;
+  }
+
+  .happening-info .happening-btn .hero-btn-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* ==========================
+   DESKTOP - FRA 960PX
+========================== */
+
+@media (min-width: 960px) {
+  .happenings {
+    padding-top: 100px;
+    padding-bottom: 100px;
+
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .happenings-column {
+    gap: 24px;
+  }
+
+  /* Overskrifter */
+  .happenings-column > h2 {
+    margin-bottom: 10px;
+
+    font-size: clamp(1.9rem, 2.5vw, 2.5rem);
+  }
+
+  /* Kort */
+  .happening-card {
+    grid-template-columns: 52% 48%;
+    min-height: 280px;
+  }
+
+  /* Tekst */
+  .happening-info {
+    padding: 20px;
+  }
+
+  .happening-info h3 {
+    font-size: clamp(1.3rem, 1.7vw, 1.8rem);
+    margin-bottom: 10px;
+  }
+
+  .happening-info p {
+    font-size: clamp(0.85rem, 1vw, 1rem);
+    margin-bottom: 14px;
+  }
+
+  /* Billeder */
+  .happening-image {
+    min-height: 280px;
+  }
+
+  /* Læs mere */
+  .happening-info .happening-btn {
+    width: 155px;
+    height: 65px;
+  }
+
+  .happening-info .happening-btn .hero-btn-text {
+    font-size: 1.3rem;
+  }
+
+  /* Se alle her */
+  .see-all-btn {
+    min-height: 76px;
+    border-radius: 16px;
+  }
+
+  .see-all-btn span {
+    font-size: 1.5rem;
+  }
+}
+
+/* ==========================
+   REDUCERET BEVÆGELSE
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .see-all-btn::before {
+    transition: none;
+  }
+}
