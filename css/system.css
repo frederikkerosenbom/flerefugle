@@ -1064,7 +1064,7 @@ button:hover,
 }
 
 /* Knap-varianter */
-.btn-primary {
+/* .btn-primary {
   background-color: var(--color-primary);
   color: white;
 }
@@ -1091,10 +1091,10 @@ button:hover,
 .btn-outline:hover {
   background-color: var(--color-primary-light);
   color: white;
-}
+} */
 
 /* knap størrelser*/
-.btn-sm {
+/* .btn-sm {
   padding: var(--space-xs) var(--space-sm);
   font-size: var(--font-size-sm);
 }
@@ -1112,7 +1112,7 @@ button:hover,
   padding: var(--space-md) var(--space-lg);
   font-size: var(--font-size-lg);
   width: 100%;
-}
+} */
 
 /* links / a hrefs*/
 
@@ -1431,7 +1431,7 @@ img {
 
 /*Navbar*/
 /* Navbar styling */
-.navbarfixed {
+/* .navbarfixed {
   position: fixed;
   top: 0;
   left: 0;
@@ -1453,7 +1453,7 @@ img {
 .logo,
 .navicon {
   z-index: 1001;
-}
+} */
 
 /* Cards */
 .card {

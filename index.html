@@ -18,44 +18,193 @@
     <link rel="stylesheet" href="css/system.css">
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/button.css">
+    <link rel="stylesheet" href="css/navbar.css">
 
 </head>
 
 
 
 <body class="bg-primary">
-    <!-- Header -->
-    <header class="navbarfixed bg-secondary">
-        <div class="container flex flex-row justify-between p-l-xxxl p-r-xxxl p-t-md p-b-md ">
-            <div class="logo"><a href="#top" class="text-decoration-none flex items-center"><img src="img/logo.svg"
-                        style="width: 68px;" alt="">
-                    <h4>FLERE
-                        FUGLE</h4>
-                </a></div>
-            <nav class="hidden visible-md flex justify-between">
-                <a href="#" class="p-r-sm">Vores caféer</a>
-                <a href="#" class="p-r-sm">Vi tilbyder også</a>
-                <a href="#" class="p-r-sm">Om os</a>
 
+    <!-- NAVBAR -->
+    <header class="navbarfixed">
+
+        <div class="navbar-inner">
+
+            <!-- LOGO -->
+            <a href="#top" class="navbar-logo">
+                <img src="img/logo.svg" alt="">
+                <span>FLERE FUGLE</span>
+            </a>
+
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="desktop-nav" aria-label="Hovednavigation">
+
+                <!-- VORES CAFÉER -->
+                <div class="nav-group">
+
+                    <button class="nav-trigger" type="button" aria-expanded="false">
+                        Vores caféer
+                    </button>
+
+                    <div class="mega-menu">
+                        <div class="mega-grid">
+
+                            <div class="mega-column">
+                                <h3>Nordvest</h3>
+                                <a href="#">Flere fugle</a>
+                                <a href="#">Fovl</a>
+                                <a href="#">Flok NV</a>
+                                <a href="#">Bageri og butik</a>
+                            </div>
+
+                            <div class="mega-column">
+                                <h3>Indre By</h3>
+                                <a href="#">Lille fugl</a>
+                                <a href="#">
+                                    Fuglene og fuglene på taget
+                                </a>
+                            </div>
+
+                            <div class="mega-column">
+                                <h3>Nørrebro</h3>
+                                <a href="#">Flok</a>
+                            </div>
+
+                            <div class="mega-column">
+                                <h3>Vanløse</h3>
+                                <a href="#">Vanløse fugle</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- VI TILBYDER OGSÅ -->
+                <div class="nav-group">
+
+                    <button class="nav-trigger" type="button" aria-expanded="false">
+                        Vi tilbyder også
+                    </button>
+
+                    <div class="mega-menu">
+                        <div class="mega-grid">
+
+                            <div class="mega-column">
+                                <a href="#">Events</a>
+                            </div>
+
+                            <div class="mega-column">
+                                <a href="#">Workshops</a>
+                            </div>
+
+                            <div class="mega-column">
+                                <a href="#">Catering</a>
+                            </div>
+
+                            <div class="mega-column">
+                                <a href="#">For virksomheder</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- OM OS -->
+                <a href="#" class="nav-simple-link">Om os</a>
 
             </nav>
 
-            <a href="book.html" class="hero-btn nav-btn">
+            <!-- BOOK BORD - DESKTOP -->
+            <a href="book.html" class="hero-btn nav-btn desktop-book">
                 <span class="hero-btn-text">book bord</span>
             </a>
 
-            <nav class="mobile-menu hidden flex-col justify-center items-center hidden-md">
-                <a href="#top" class="p-r-sm">Top</a>
-                <a href="#container" class="p-r-sm">Container</a>
-                <a href="#grid" class="p-r-sm">Grid</a>
-                <a href="#farver" class="p-r-sm">Farver</a>
-                <a href="#tekst" class="p-r-sm">Tekst</a>
-                <a href="#fotos" class="p-r-sm">Fotos</a>
-                <a href="#forms" class="p-r-sm">Forms</a>
-            </nav>
+            <!-- BURGERKNAP - MOBIL -->
+            <!-- BURGERKNAP -->
+            <button class="burger-toggle" type="button" aria-label="Åbn menu" aria-expanded="false"
+                aria-controls="mobile-navigation">
+                <img class="burger-line" src="img/burgerLine.svg" alt="">
+                <img class="burger-line" src="img/burgerLine.svg" alt="">
+                <img class="burger-line" src="img/burgerLine.svg" alt="">
+            </button>
+
+
         </div>
+
+        <!-- MOBILMENU -->
+        <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobilnavigation" inert>
+
+            <div class="mobile-navigation-content">
+
+                <!-- VORES CAFÉER -->
+                <div class="mobile-accordion">
+
+                    <!-- VORES CAFÉER -->
+                    <button class="mobile-accordion-trigger" type="button" aria-expanded="false">
+                        <span>Vores caféer</span>
+
+                        <img class="mobile-menu-icon" src="img/navbarHoverIcon.svg" alt="">
+                    </button>
+
+
+                    <div class="mobile-submenu">
+
+                        <h3>Nordvest</h3>
+                        <a href="#">Flere fugle</a>
+                        <a href="#">Fovl</a>
+                        <a href="#">Flok NV</a>
+                        <a href="#">Bageri og butik</a>
+
+                        <h3>Indre By</h3>
+                        <a href="#">Lille fugl</a>
+                        <a href="#">Fuglene og fuglene på taget</a>
+
+                        <h3>Nørrebro</h3>
+                        <a href="#">Flok</a>
+
+                        <h3>Vanløse</h3>
+                        <a href="#">Vanløse fugle</a>
+
+                    </div>
+                </div>
+
+                <!-- VI TILBYDER OGSÅ -->
+                <div class="mobile-accordion">
+
+                    <!-- VORES CAFÉER -->
+                    <button class="mobile-accordion-trigger" type="button" aria-expanded="false">
+                        <span>Vi tilbyder også</span>
+
+                        <img class="mobile-menu-icon" src="img/navbarHoverIcon.svg" alt="">
+                    </button>
+
+
+                    <div class="mobile-submenu">
+                        <a href="#">Events</a>
+                        <a href="#">Workshops</a>
+                        <a href="#">Catering</a>
+                        <a href="#">For virksomheder</a>
+                    </div>
+
+                </div>
+
+                <a href="#" class="mobile-main-link">Om os</a>
+
+                <!-- BOOK BORD INDE I BURGERMENUEN -->
+                <a href="book.html" class="hero-btn nav-btn mobile-book">
+                    <span class="hero-btn-text">book bord</span>
+                </a>
+
+            </div>
+
+        </nav>
+
     </header>
-    <!-- Header slut -->
+    <!-- NAVBAR SLUT -->
+
 
     <!-- Main -->
     <main>
