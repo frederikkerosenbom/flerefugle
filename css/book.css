@@ -727,7 +727,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 
   gap: 15px;
 
@@ -1065,6 +1065,10 @@
   .booking-page .booking-actions .booking-wave-btn {
     width: 155px;
     height: 65px;
+  }
+
+  .booking-page .booking-actions {
+    justify-content: flex-start;
   }
 
   /* DEKORATION */
