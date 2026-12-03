@@ -76,11 +76,13 @@
 
 @media (min-width: 960px) {
   /* FUGL 1 */
-
+  .locations {
+    padding-bottom: 100px;
+  }
   .bird-1 {
     width: 250px;
     left: 20px;
-    bottom: 115px;
+    bottom: 167px;
   }
 
   /* FUGL 2 */
