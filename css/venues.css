@@ -1,7 +1,7 @@
-/* ==========================
+/* =========================================
    LEJ ET AF FUGLELOKALERNE
    MOBILE FIRST
-========================== */
+========================================= */
 
 .venues {
   width: 100%;
@@ -17,16 +17,14 @@
   row-gap: 35px;
 }
 
-/* ==========================
+/* =========================================
    OVERSKRIFT
-========================== */
+========================================= */
 
 .venues-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  gap: 20px;
+  justify-content: flex-start;
 }
 
 .venues-header h2 {
@@ -40,14 +38,9 @@
   color: var(--color-bright);
 }
 
-/* Skjul øverste knap på mobil */
-.venues-header .venues-see-all {
-  display: none;
-}
-
-/* ==========================
+/* =========================================
    LOKALEKORT
-========================== */
+========================================= */
 
 .venue-card {
   display: flex;
@@ -59,9 +52,9 @@
   color: var(--color-bright);
 }
 
-/* ==========================
+/* =========================================
    BILLEDE MED LYS SVG-RAMME
-========================== */
+========================================= */
 
 .venue-image {
   position: relative;
@@ -76,16 +69,19 @@
 .venue-photo {
   position: absolute;
   inset: 6%;
+
   width: 88%;
   height: 88%;
+
   object-fit: cover;
   object-position: center;
+
   border-radius: 12px;
 }
-/* Din rammelys.svg */
+
+/* SVG-ramme */
 .venue-frame {
   position: absolute;
-
   inset: 0;
 
   width: 100%;
@@ -98,9 +94,9 @@
   pointer-events: none;
 }
 
-/* ==========================
-   INFORMATION
-========================== */
+/* =========================================
+   INFORMATION UNDER BILLEDET
+========================================= */
 
 .venue-info {
   display: flex;
@@ -144,9 +140,9 @@
   color: var(--color-bright);
 }
 
-/* ==========================
-   KONTAKT - BØLGET SVG KNAP
-========================== */
+/* =========================================
+   KONTAKT – BØLGET SVG-KNAP
+========================================= */
 
 .venue-info .venue-btn {
   position: relative;
@@ -163,7 +159,7 @@
 
   flex-shrink: 0;
 
-  /* Lys startfarve */
+  /* Lyseblå startfarve */
   --btn-bg: var(--color-primary-light);
 
   /* Mørkeblå ved hover */
@@ -182,38 +178,125 @@
   color: var(--color-bright);
 }
 
-/* ==========================
-   SE ALLE HER - MOBIL
-========================== */
+/* =========================================
+   SE ALLE LOKALER
+   UNDER DE TRE CARDS
+   MOBILE FIRST
+========================================= */
 
-.venues-mobile-bottom {
-  display: block;
+.venues-bottom {
+  grid-column: 1 / -1;
 
-  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  gap: 16px;
+  margin-top: 30px;
+
+  text-align: center;
 }
 
-/*
-  Genbruger .see-all-btn
-  fra happenings.css
-*/
+/* Tekst over knappen */
+.venues-bottom-text {
+  margin: 0;
 
-.venues-see-all-mobile {
+  font-family: var(--font-family-schoolbell);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.4;
+
+  color: var(--color-bright);
+}
+
+/* Knap */
+.venues .venues-bottom-btn {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 100%;
-  max-width: none;
-
+  max-width: 260px;
   min-height: 60px;
 
+  margin: 0;
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 14px;
+
   background: var(--color-primary-dark);
+  color: var(--color-bright);
+
+  text-decoration: none;
+  cursor: pointer;
+
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* Cirklen bliver blå ved hover */
-.venues-see-all-mobile::before {
-  background: var(--color-primary);
+/* Tekst i knappen */
+.venues .venues-bottom-btn span {
+  position: relative;
+  z-index: 1;
+
+  font-family: var(--font-family-schoolbell);
+  font-size: 1.25rem;
+  font-weight: 400;
+
+  color: var(--color-bright);
+
+  text-align: center;
+  white-space: normal;
+
+  transition: color 0.3s ease;
 }
 
-/* ==========================
-   TABLET / STØRRE MOBIL
-========================== */
+/* =========================================
+   SE ALLE LOKALER – HOVER ANIMATION
+========================================= */
+
+/* Cirkel der vokser ved hover */
+.venues .venues-bottom-btn::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: var(--color-primary-light);
+
+  clip-path: circle(0% at 50% 50%);
+
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Cirklen vokser */
+.venues .venues-bottom-btn:hover::before,
+.venues .venues-bottom-btn:focus-visible::before {
+  clip-path: circle(100% at 50% 50%);
+}
+
+/* Teksten bliver mørk */
+.venues .venues-bottom-btn:hover span,
+.venues .venues-bottom-btn:focus-visible span {
+  color: var(--color-dark);
+}
+
+/* Fokus til tastaturnavigation */
+.venues .venues-bottom-btn:focus-visible {
+  outline: 2px solid var(--color-bright);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET – 600PX TIL 959PX
+========================================= */
 
 @media (min-width: 600px) and (max-width: 959px) {
   .venues {
@@ -232,21 +315,32 @@
   .venue-info {
     padding-top: 20px;
   }
+
+  .venues-bottom {
+    margin-top: 40px;
+  }
+
+  .venues-bottom-text {
+    font-size: 1.5rem;
+  }
 }
 
-/* ==========================
-   DESKTOP - FRA 960PX
-========================== */
+/* =========================================
+   DESKTOP – FRA 960PX
+========================================= */
 
 @media (min-width: 960px) {
+  /* SEKTION */
+  .venues {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
   .venues-grid {
     row-gap: 30px;
   }
 
-  /* ==========================
-     OVERSKRIFT + SE ALLE
-  ========================== */
-
+  /* OVERSKRIFT */
   .venues-header {
     margin-bottom: 10px;
   }
@@ -255,25 +349,9 @@
     font-size: clamp(2rem, 3vw, 3rem);
   }
 
-  /* Vis knap øverst til højre */
-  .venues-header .venues-see-all {
-    display: flex;
-
-    width: 270px;
-    max-width: 30%;
-    min-height: 70px;
-
-    flex-shrink: 0;
-  }
-
-  /* Skjul nederste knap på desktop */
-  .venues-mobile-bottom {
-    display: none;
-  }
-
-  /* ==========================
-     KORT - 3 KOLONNER
-  ========================== */
+  /* =====================================
+     LOKALEKORT – 3 KOLONNER
+  ===================================== */
 
   .venue-card {
     width: 100%;
@@ -302,46 +380,43 @@
 
     margin-top: auto;
   }
-}
 
-/* ==========================
-   REDUCERET BEVÆGELSE
-========================== */
+  /* =====================================
+     SE ALLE LOKALER – DESKTOP
+  ===================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .venues .see-all-btn::before {
-    transition: none;
+  .venues-bottom {
+    gap: 18px;
+    margin-top: 65px;
+  }
+
+  .venues-bottom-text {
+    font-size: 1.8rem;
+  }
+
+  .venues .venues-bottom-btn {
+    width: 270px;
+    max-width: 100%;
+    min-height: 70px;
+
+    border-radius: 16px;
+  }
+
+  .venues .venues-bottom-btn span {
+    font-size: 1.5rem;
   }
 }
 
-/* ==========================
-   SE ALLE HER - HOVER
-========================== */
+/* =========================================
+   REDUCERET BEVÆGELSE
+========================================= */
 
-/* Normal tilstand */
-.venues .see-all-btn {
-  background: var(--color-primary-dark);
-  color: var(--color-bright);
-}
+@media (prefers-reduced-motion: reduce) {
+  .venues .venues-bottom-btn::before {
+    transition: none;
+  }
 
-/* Cirklen vokser med lyseblå farve */
-.venues .see-all-btn::before {
-  background: var(--color-primary-light);
-}
-
-/* Hover-animation */
-.venues .see-all-btn:hover::before,
-.venues .see-all-btn:focus-visible::before {
-  clip-path: circle(100% at 50% 50%);
-}
-
-/* Teksten bliver mørk ved hover */
-.venues .see-all-btn:hover span,
-.venues .see-all-btn:focus-visible span {
-  color: var(--color-dark);
-}
-
-/* Blød overgang på teksten */
-.venues .see-all-btn span {
-  transition: color 0.3s ease;
+  .venues .venues-bottom-btn span {
+    transition: none;
+  }
 }
