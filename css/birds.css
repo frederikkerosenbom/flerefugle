@@ -1,0 +1,101 @@
+/* =========================================
+   DEKORATIVE FUGLE – FLERE FUGLE
+   MOBILE FIRST
+========================================= */
+
+/* FÆLLES STYLING */
+
+.decorative-bird {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+/* =========================================
+   SEKTIONER OG MELLEMRUM – MOBIL
+========================================= */
+
+/* Vores fugle */
+.locations {
+  position: relative;
+  padding-bottom: 140px;
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Events og workshops */
+.happenings {
+  position: relative;
+}
+
+/* Gavekort */
+.promo > .promo-card:first-child {
+  position: relative;
+}
+
+/* =========================================
+   FUGL 1 – VORES FUGLE
+========================================= */
+
+/* FUGL 1 */
+.bird-1 {
+  position: absolute;
+  width: 210px;
+  left: 10px;
+  bottom: -63px;
+  z-index: 10;
+}
+
+/* =========================================
+   FUGL 2 – EVENTS OG WORKSHOPS
+========================================= */
+
+.bird-2 {
+  width: 165px;
+  right: 20px;
+  bottom: -50px;
+}
+
+/* =========================================
+   FUGL 3 – GAVEKORT
+========================================= */
+
+.bird-3 {
+  width: 125px;
+  right: 20px;
+  bottom: 20px;
+  transform: scaleX(-1);
+}
+
+/* =========================================
+   DESKTOP – 960PX+
+========================================= */
+
+@media (min-width: 960px) {
+  /* FUGL 1 */
+
+  .bird-1 {
+    width: 250px;
+    left: 20px;
+    bottom: 115px;
+  }
+
+  /* FUGL 2 */
+
+  .bird-2 {
+    width: 240px;
+    right: 20px;
+    bottom: -47px;
+  }
+
+  /* FUGL 3 */
+
+  .bird-3 {
+    width: 185px;
+    right: 20px;
+    bottom: 20px;
+  }
+}

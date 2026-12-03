@@ -149,21 +149,6 @@ select {
 .bg-secondary {
   background-color: var(--color-primary);
 }
-/* .text-secondary {
-  color: var(--color-secondary);
-}
-.bg-secondary-light {
-  background-color: var(--color-secondary-light);
-}
-.text-secondary-light {
-  color: var(--color-secondary-light);
-}
-.bg-secondary-dark {
-  background-color: var(--color-secondary-dark);
-}
-.text-secondary-dark {
-  color: var(--color-secondary-dark);
-} */
 
 .bg-dark {
   background-color: var(--color-dark);
